@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТехСервис — ремонт бытовой техники</title>
+  <meta name="description" content="Профессиональный ремонт бытовой техники на дому. Холодильники, стиральные машины, посудомойки и другая техника. Гарантия на работы.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </span>
+        ТехСервис
+      </a>
+
+      <nav class="nav-main" aria-label="Основное меню">
+        <a href="index.html" class="active">Главная</a>
+        <a href="pages/category.html">Услуги</a>
+        <a href="pages/news.html">Новости</a>
+        <a href="pages/contacts.html">Контакты</a>
+      </nav>
+
+      <div class="header-contacts">
+        <div class="header-phone">
+          <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          <span>Ежедневно 8:00–22:00</span>
+        </div>
+        <button class="btn btn-primary" type="button" data-modal="modalRequest">Оставить заявку</button>
+        <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Мобильное меню">
+    <a href="index.html">Главная</a>
+    <a href="pages/category.html">Услуги</a>
+    <a href="pages/news.html">Новости</a>
+    <a href="pages/contacts.html">Контакты</a>
+    <div class="mobile-nav-contacts">
+      <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+      <button class="btn btn-primary btn-block" type="button" data-modal="modalRequest">Оставить заявку</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-brand">ТехСервис</div>
+          <h1 class="hero-title">Ремонт бытовой техники на дому в день обращения</h1>
+          <p class="hero-text">Диагностика бесплатно при ремонте. Оригинальные запчасти, гарантия до 12 месяцев, выезд мастера по Москве и области.</p>
+        </div>
+
+        <div class="hero-form-card">
+          <h3>Вызвать мастера</h3>
+          <p>Оставьте номер — перезвоним за 5 минут</p>
+          <form data-ajax data-success="Спасибо! Мы перезвоним в ближайшее время.">
+            <div class="form-group">
+              <label for="hero-name">Ваше имя</label>
+              <input class="form-control" type="text" id="hero-name" name="name" placeholder="Иван" required>
+            </div>
+            <div class="form-group">
+              <label for="hero-phone">Телефон</label>
+              <input class="form-control" type="tel" id="hero-phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Жду звонка</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">12+</div>
+            <div class="stat-label">лет на рынке</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">18 000</div>
+            <div class="stat-label">довольных клиентов</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">45 мин</div>
+            <div class="stat-label">средний выезд</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">98%</div>
+            <div class="stat-label">ремонтов с первого раза</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="section" id="quiz-section">
+      <div class="container">
+        <div class="section-head text-center" style="max-width:640px;margin-left:auto;margin-right:auto;">
+          <h2 class="section-title">Рассчитайте стоимость ремонта</h2>
+          <p class="section-lead" style="margin-left:auto;margin-right:auto;">Ответьте на несколько вопросов — и мы подготовим предварительную оценку</p>
+        </div>
+
+        <div class="quiz" id="quiz">
+          <div class="quiz-progress" role="tablist">
+            <div class="quiz-step-indicator active">Устройство</div>
+            <div class="quiz-step-indicator">Бренд</div>
+            <div class="quiz-step-indicator">Поломка</div>
+            <div class="quiz-step-indicator">Срочность</div>
+            <div class="quiz-step-indicator">Контакты</div>
+          </div>
+
+          <div class="quiz-body">
+            <!-- Step 1 -->
+            <div class="quiz-panel active">
+              <div class="quiz-question">Какую технику нужно отремонтировать?</div>
+              <div class="quiz-options" data-field="device">
+                <button type="button" class="quiz-option" data-value="Холодильник">Холодильник</button>
+                <button type="button" class="quiz-option" data-value="Стиральная машина">Стиральная</button>
+                <button type="button" class="quiz-option" data-value="Посудомойка">Посудомойка</button>
+                <button type="button" class="quiz-option" data-value="Варочная панель">Варочная панель</button>
+                <button type="button" class="quiz-option" data-value="Духовой шкаф">Духовой шкаф</button>
+                <button type="button" class="quiz-option" data-value="Другое">Другое</button>
+              </div>
+              <div class="quiz-nav">
+                <span></span>
+                <button type="button" class="btn btn-primary" data-quiz-next>Далее</button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="quiz-panel">
+              <div class="quiz-question">Какой бренд техники?</div>
+              <div class="quiz-options" data-field="brand">
+                <button type="button" class="quiz-option" data-value="Bosch">Bosch</button>
+                <button type="button" class="quiz-option" data-value="Samsung">Samsung</button>
+                <button type="button" class="quiz-option" data-value="LG">LG</button>
+                <button type="button" class="quiz-option" data-value="Indesit">Indesit</button>
+                <button type="button" class="quiz-option" data-value="Electrolux">Electrolux</button>
+                <button type="button" class="quiz-option" data-value="Другой">Другой</button>
+              </div>
+              <div class="quiz-nav">
+                <button type="button" class="btn btn-outline" data-quiz-prev>Назад</button>
+                <button type="button" class="btn btn-primary" data-quiz-next>Далее</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="quiz-panel">
+              <div class="quiz-question">Что случилось с техникой?</div>
+              <div class="quiz-options" data-field="problem">
+                <button type="button" class="quiz-option" data-value="Не включается">Не включается</button>
+                <button type="button" class="quiz-option" data-value="Не греет / не холодит">Не греет / не холодит</button>
+                <button type="button" class="quiz-option" data-value="Течёт / шумит">Течёт / шумит</button>
+                <button type="button" class="quiz-option" data-value="Ошибка на дисплее">Ошибка на дисплее</button>
+                <button type="button" class="quiz-option" data-value="Не сливает / не набирает">Не сливает воду</button>
+                <button type="button" class="quiz-option" data-value="Не знаю">Не знаю точно</button>
+              </div>
+              <div class="quiz-nav">
+                <button type="button" class="btn btn-outline" data-quiz-prev>Назад</button>
+                <button type="button" class="btn btn-primary" data-quiz-next>Далее</button>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="quiz-panel">
+              <div class="quiz-question">Насколько срочно нужен мастер?</div>
+              <div class="quiz-options" data-field="urgency">
+                <button type="button" class="quiz-option" data-value="Сегодня">Сегодня</button>
+                <button type="button" class="quiz-option" data-value="Завтра">Завтра</button>
+                <button type="button" class="quiz-option" data-value="В течение 2–3 дней">2–3 дня</button>
+                <button type="button" class="quiz-option" data-value="На этой неделе">На этой неделе</button>
+              </div>
+              <div class="quiz-nav">
+                <button type="button" class="btn btn-outline" data-quiz-prev>Назад</button>
+                <button type="button" class="btn btn-primary" data-quiz-next>Далее</button>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="quiz-panel">
+              <div class="quiz-question">Куда перезвонить с расчётом?</div>
+              <form id="quizForm">
+                <div class="quiz-fields">
+                  <div class="form-group">
+                    <label for="quiz-name">Имя</label>
+                    <input class="form-control" type="text" id="quiz-name" name="name" placeholder="Как к вам обращаться" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="quiz-phone">Телефон</label>
+                    <input class="form-control" type="tel" id="quiz-phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="quiz-comment">Комментарий</label>
+                    <textarea class="form-control" id="quiz-comment" name="comment" placeholder="Адрес, удобное время, детали поломки…"></textarea>
+                  </div>
+                </div>
+                <div class="quiz-nav">
+                  <button type="button" class="btn btn-outline" data-quiz-prev>Назад</button>
+                  <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we work -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head text-center" style="max-width:560px;margin-left:auto;margin-right:auto;">
+          <h2 class="section-title">Как мы работаем</h2>
+          <p class="section-lead" style="margin-left:auto;margin-right:auto;">Пять понятных шагов от заявки до гарантии</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <h3>Заявка</h3>
+            <p>Звонок или форма на сайте — фиксируем проблему и адрес</p>
+          </div>
+          <div class="step-card">
+            <h3>Выезд</h3>
+            <p>Мастер приезжает в удобное время, обычно в течение часа</p>
+          </div>
+          <div class="step-card">
+            <h3>Диагностика</h3>
+            <p>Находим причину. При ремонте диагностика бесплатна</p>
+          </div>
+          <div class="step-card">
+            <h3>Ремонт</h3>
+            <p>Чиним на месте или заказываем нужную деталь</p>
+          </div>
+          <div class="step-card">
+            <h3>Гарантия</h3>
+            <p>Выдаём акт и гарантию на работы до 12 месяцев</p>
+          </div>
+        </div>
+
+        <div class="steps-cta">
+          <p><strong>Бесплатный выезд и диагностика</strong> при согласии на ремонт. Фиксируем цену до начала работ.</p>
+          <button class="btn btn-primary btn-lg" type="button" data-modal="modalRequest">Оставить заявку</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Почему стоит обратиться к нам</h2>
+          <p class="section-lead">Не просто чиним — возвращаем технику в строй быстро и прозрачно</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <h3>Гарантия до 12 месяцев</h3>
+                <p>Письменная гарантия на работы и установленные детали. Если что-то повторится — приедем снова.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div>
+                <h3>Выезд в день обращения</h3>
+                <p>Работаем без выходных. Среднее время прибытия мастера — 45 минут по Москве.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div>
+                <h3>Честная цена до ремонта</h3>
+                <p>Называем стоимость после диагностики. Без скрытых доплат и «сюрпризов» в конце.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div>
+                <h3>Опытные мастера</h3>
+                <p>Специалисты с профильным опытом от 5 лет. Ремонтируем технику всех популярных брендов.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-visual">
+            <div class="why-visual-content">
+              <h3>Техника снова работает — вы спокойны</h3>
+              <p>Один звонок, понятная смета, аккуратный ремонт на дому. Без очередей в сервисный центр.</p>
+              <button class="btn btn-white" type="button" data-modal="modalRequest">Вызвать мастера</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Отзывы клиентов</h2>
+          <p class="section-lead">Реальные истории ремонта — коротко и по делу</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review-text">Холодильник перестал морозить в пятницу вечером. Мастер приехал через час, заменил датчик — утром уже всё работало. Цена как обещали.</p>
+            <div class="review-author">
+              <div class="review-avatar">АК</div>
+              <div>
+                <div class="review-name">Анна К.</div>
+                <div class="review-meta">Ремонт холодильника · март 2026</div>
+              </div>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review-text">Стиралка выдавала ошибку и не сливала. Объяснили причину, показали сломанный насос. Починили за один визит, оставили гарантийный талон.</p>
+            <div class="review-author">
+              <div class="review-avatar">ДС</div>
+              <div>
+                <div class="review-name">Дмитрий С.</div>
+                <div class="review-meta">Стиральная машина · февраль 2026</div>
+              </div>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review-text">Варочная панель не грела две конфорки. Мастер аккуратно разобрал, заменил модуль. Кухню не разгромил — это важно. Рекомендую.</p>
+            <div class="review-author">
+              <div class="review-avatar">ЕМ</div>
+              <div>
+                <div class="review-name">Елена М.</div>
+                <div class="review-meta">Варочная панель · январь 2026</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews-actions">
+          <button class="btn btn-outline" type="button" data-modal="modalReview">Оставить отзыв</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 class="section-title">Новости и советы</h2>
+            <p class="section-lead mb-0">Полезное о технике и работе сервиса</p>
+          </div>
+          <a href="pages/news.html" class="btn btn-outline btn-sm">Все новости</a>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-card-img">
+              <div class="placeholder-img">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-date">2 июля 2026</div>
+              <h3><a href="pages/news-item.html">5 признаков, что холодильнику нужна диагностика</a></h3>
+              <p class="news-excerpt">Шум, иней, вода под ящиками — когда можно подождать, а когда лучше вызвать мастера.</p>
+              <a href="pages/news-item.html" class="news-more">Читать →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-card-img">
+              <div class="placeholder-img" style="background:linear-gradient(135deg,#dce8f0,#e0e8d4);">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-date">28 июня 2026</div>
+              <h3><a href="pages/news-item.html">Как продлить жизнь стиральной машине</a></h3>
+              <p class="news-excerpt">Простые привычки: загрузка, моющие средства, чистка фильтра и уход за барабаном.</p>
+              <a href="pages/news-item.html" class="news-more">Читать →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-card-img">
+              <div class="placeholder-img" style="background:linear-gradient(135deg,#e8e0d4,#d4e0e8);">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-date">20 июня 2026</div>
+              <h3><a href="pages/news-item.html">Открыли выезд в новые районы области</a></h3>
+              <p class="news-excerpt">Теперь принимаем заявки в Химках, Мытищах и Одинцово без доплаты за выезд.</p>
+              <a href="pages/news-item.html" class="news-more">Читать →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-card-img">
+              <div class="placeholder-img" style="background:linear-gradient(135deg,#d4e4e8,#e8e4d4);">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-date">12 июня 2026</div>
+              <h3><a href="pages/news-item.html">Гарантия на работы увеличена до года</a></h3>
+              <p class="news-excerpt">С июня на большинство видов ремонта действует гарантия 12 месяцев.</p>
+              <a href="pages/news-item.html" class="news-more">Читать →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-card-img">
+              <div class="placeholder-img" style="background:linear-gradient(135deg,#e0d8e8,#d4e8e0);">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              </div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-date">5 июня 2026</div>
+              <h3><a href="pages/news-item.html">Посудомойка не сушит посуду: частые причины</a></h3>
+              <p class="news-excerpt">От засора до неисправного ТЭНа — разбираем типичные случаи и что делать.</p>
+              <a href="pages/news-item.html" class="news-more">Читать →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-card-img">
+              <div class="placeholder-img" style="background:linear-gradient(135deg,#d8e8d4,#e8dce0);">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-date">28 мая 2026</div>
+              <h3><a href="pages/news-item.html">Сезонная проверка кондиционеров</a></h3>
+              <p class="news-excerpt">Перед жарой стоит проверить фреон, фильтры и дренаж — чтобы не остаться без прохлады.</p>
+              <a href="pages/news-item.html" class="news-more">Читать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Частые вопросы</h2>
+          <p class="section-lead">Короткие ответы на то, что спрашивают чаще всего</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question" type="button">
+              Сколько стоит выезд и диагностика?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Выезд мастера по Москве бесплатный. Диагностика бесплатна, если вы соглашаетесь на ремонт. Если ремонт не нужен — оплачивается только диагностика по прайсу.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Как быстро приедет мастер?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>В большинстве районов Москвы — в течение 45–90 минут. Можно выбрать удобный интервал: утро, день или вечер. Работаем ежедневно с 8:00 до 22:00.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Даёте ли гарантию на ремонт?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Да. На работы и установленные запчасти — до 12 месяцев. Гарантийный талон выдаём сразу после ремонта.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Ремонтируете технику любых брендов?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Да: Bosch, Samsung, LG, Indesit, Electrolux, Beko, Atlant, Haier и другие. Если деталь редкая — закажем и согласуем сроки заранее.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Можно ли оплатить картой?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Да. Принимаем наличные, банковские карты и перевод. Чек и акт выполненных работ выдаём в любом случае.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
+            ТехСервис
+          </a>
+          <p>Ремонт бытовой техники на дому. Москва и область. Работаем ежедневно с 8:00 до 22:00.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Категории техники</h4>
+          <ul>
+            <li><a href="pages/category.html">Холодильники</a></li>
+            <li><a href="pages/device.html">Стиральные машины</a></li>
+            <li><a href="pages/device.html">Посудомоечные машины</a></li>
+            <li><a href="pages/device.html">Варочные панели</a></li>
+            <li><a href="pages/device.html">Духовые шкафы</a></li>
+            <li><a href="pages/device.html">Кондиционеры</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="pages/category.html">Услуги</a></li>
+            <li><a href="pages/news.html">Новости</a></li>
+            <li><a href="pages/contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <div class="footer-contact-item">
+            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          </div>
+          <div class="footer-contact-item">
+            <a href="mailto:info@tehservis.ru">info@tehservis.ru</a>
+          </div>
+          <div class="footer-contact-item">
+            г. Москва, ул. Примерная, д. 10, офис 5
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ТехСервис. Все права защищены.</span>
+        <span>Шаблон сайта · демо-контент</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: request -->
+  <div class="modal-overlay" id="modalRequest" role="dialog" aria-modal="true" aria-labelledby="modalRequestTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="modalRequestTitle">Оставить заявку</h3>
+      <p>Перезвоним в течение 5 минут и уточним детали</p>
+      <form data-ajax data-success="Заявка отправлена! Ожидайте звонка.">
+        <div class="form-group">
+          <label for="req-name">Имя</label>
+          <input class="form-control" type="text" id="req-name" name="name" required placeholder="Ваше имя">
+        </div>
+        <div class="form-group">
+          <label for="req-phone">Телефон</label>
+          <input class="form-control" type="tel" id="req-phone" name="phone" required placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="form-group">
+          <label for="req-comment">Комментарий</label>
+          <textarea class="form-control" id="req-comment" name="comment" placeholder="Что случилось с техникой?"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: review -->
+  <div class="modal-overlay" id="modalReview" role="dialog" aria-modal="true" aria-labelledby="modalReviewTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="modalReviewTitle">Оставить отзыв</h3>
+      <p>Расскажите о вашем опыте ремонта</p>
+      <form data-ajax data-success="Спасибо за отзыв! Он появится после проверки.">
+        <div class="form-group">
+          <label for="rev-name">Имя</label>
+          <input class="form-control" type="text" id="rev-name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="rev-rating">Оценка</label>
+          <select class="form-control" id="rev-rating" name="rating" required>
+            <option value="5">5 — Отлично</option>
+            <option value="4">4 — Хорошо</option>
+            <option value="3">3 — Нормально</option>
+            <option value="2">2 — Плохо</option>
+            <option value="1">1 — Ужасно</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rev-text">Отзыв</label>
+          <textarea class="form-control" id="rev-text" name="text" required placeholder="Как прошёл ремонт?"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Отправить отзыв</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
