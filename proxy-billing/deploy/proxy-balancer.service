@@ -1,0 +1,14 @@
+[Unit]
+Description=ProxyBilling Load Balancer (SOCKS5/HTTP)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=-/etc/proxy-billing/env
+ExecStart=/opt/proxy-billing/venv/bin/python /opt/proxy-billing/balancer/proxy_balancer.py --host 127.0.0.1 --socks-port 1080 --http-port 8080
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

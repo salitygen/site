@@ -1,0 +1,16 @@
+[Unit]
+Description=ProxyBilling Web API
+After=network.target
+Wants=proxy-balancer.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/proxy-billing/backend
+EnvironmentFile=-/etc/proxy-billing/env
+ExecStart=/opt/proxy-billing/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
